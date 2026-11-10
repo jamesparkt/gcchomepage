@@ -255,6 +255,14 @@
     @media (max-width: 500px) { .insta-caption { font-size: .72rem; } }
     @media (max-width: 480px) { .sermon-grid { grid-template-columns: repeat(2,1fr); gap: 1rem; } }
     @media (max-width: 380px) { .insta-grid { grid-template-columns: 1fr; gap: 8px; } }
+  
+    /* 좁은문 입장 버튼 (성도 서비스 door.gracecc.kr) */
+    .menu a.door-btn { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--gold-soft); color: var(--gold-soft); border-radius: 999px; padding: 5px 15px 5px 10px; font-size: .88rem; line-height: 1.3; transition: background .2s, color .2s; }
+    .menu a.door-btn::after { display: none; }
+    .menu a.door-btn:hover { background: var(--gold-soft); color: var(--brown); }
+    .door-btn svg { width: 18px; height: 18px; flex: none; }
+    @media (max-width: 560px) { .menu a.door-btn { padding: 4px 11px 4px 7px; font-size: .82rem; gap: 5px; } .door-btn svg { width: 15px; height: 15px; } .door-btn .door-in { display: none; } }
+    @media (max-width: 430px) { .menu { gap: 12px !important; } .menu .menu-home { display: none; } .logo img { height: 26px !important; } .menu a { font-size: .84rem !important; } }
   </style>
 </head>
 <body>
@@ -266,8 +274,9 @@
           <img src="gcc_logo3.png" alt="은혜로중앙교회 Grace Central Church">
         </a>
         <ul class="menu">
-          <li><a href="index.html">홈</a></li>
+          <li class="menu-home"><a href="index.html">홈</a></li>
           <li><a href="about.html">교회소개</a></li>
+          <li><a href="https://door.gracecc.kr" class="door-btn"><svg viewBox="5 9 54 54" aria-hidden="true"><defs><linearGradient id="dl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6E2"/><stop offset="1" stop-color="#E9CF9C"/></linearGradient></defs><path d="M26 50 L38 50 L49 61 L15 61 Z" fill="#C9A877" opacity=".45"/><path d="M25 50 V19 A7 7 0 0 1 39 19 V50 Z" fill="url(#dl)"/><path d="M25 50 V19 L31 21.5 V47.5 Z" fill="#6B6056"/><path d="M25 50 V19 A7 7 0 0 1 39 19 V50" fill="none" stroke="#C9A877" stroke-width="2.6" stroke-linejoin="round"/><path d="M22 50 H42" stroke="#C9A877" stroke-width="2.6" stroke-linecap="round"/></svg><span>좁은문<span class="door-in"> 입장</span></span></a></li>
         </ul>
       </nav>
     </div>
