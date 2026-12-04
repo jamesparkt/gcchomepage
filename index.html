@@ -181,6 +181,8 @@
     .insta-card:hover .insta-overlay { opacity: 1; }
     .insta-caption { color: #fff; font-size: .8rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; text-shadow: 0 1px 4px rgba(0,0,0,.4); }
     .insta-card .insta-badge { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,.55); color: #fff; font-size: .7rem; padding: 3px 8px; border-radius: 3px; letter-spacing: .04em; }
+    .insta-card .insta-views { position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; gap: 4px; background: rgba(0,0,0,.55); color: #fff; font-size: .72rem; padding: 3px 8px; border-radius: 3px; font-variant-numeric: tabular-nums; }
+    .insta-card .insta-views svg { width: 13px; height: 13px; flex: none; }
     .insta-empty { text-align: center; color: var(--brown-soft); padding: 2rem 0; }
 
     /* 오시는 길 */
@@ -702,6 +704,7 @@
           return `<a class="insta-card" href="${p.link}" target="_blank" rel="noopener" aria-label="Instagram 게시물 열기">
             <img src="${p.image}" alt="" loading="lazy">
             ${badge ? `<span class="insta-badge">${badge}</span>` : ''}
+            ${typeof p.views === 'number' ? `<span class="insta-views" aria-label="조회수 ${p.views.toLocaleString('ko-KR')}회"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>${p.views.toLocaleString('ko-KR')}</span>` : ''}
             ${cap ? `<div class="insta-overlay"><p class="insta-caption">${cap}</p></div>` : ''}
           </a>`;
         }).join('');
